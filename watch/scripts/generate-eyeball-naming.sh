@@ -10,6 +10,7 @@ static_ips=(
     ['localhost']=pendrellvale
     ['192\.168\.42\.2']=pendrellvale
     ['192\.168\.42\.3']=tolaria
+    ['192\.168\.42\.4']=whispersilk
     ['192\.168\.42\.50']=aramanthinewall
     ['192\.168\.42\.10']=oboro
     ['192\.168\.42\.11']=oboro
@@ -20,15 +21,15 @@ static_ips=(
 metric_relabels() {
     echo "    metric_relabel_configs:"
     cat <<EOF
-      - source_labels: [remote_addr]
+      - source_labels: [$1]
         regex: '^.*$'
         target_label: eyeball
         replacement: 'unknown'
-      - source_labels: [remote_addr]
+      - source_labels: [$1]
         regex: '^192\\.168\\.42\\....$'
         target_label: eyeball
         replacement: 'unknown lan host'
-      - source_labels: [remote_addr]
+      - source_labels: [$1]
         regex: '^10\\.0\\..\\....$'
         target_label: eyeball
         replacement: 'unknown wireguard host'
@@ -40,7 +41,7 @@ EOF
         name != "" && $1 == "AllowedIPs" { sub(/\/32$/, "", $3); print($3":"name); name = "" }' |
         while IFS=':' read -r addr name; do
             cat <<EOF
-      - source_labels: [remote_addr]
+      - source_labels: [$1]
         regex: '^${addr//./\\.}$'
         target_label: eyeball
         replacement: '$name'
@@ -48,7 +49,7 @@ EOF
         done
     for addr in "${!static_ips[@]}"; do
         cat <<EOF
-      - source_labels: [remote_addr]
+      - source_labels: [$1]
         regex: '^${addr}$'
         target_label: eyeball
         replacement: '${static_ips[$addr]}'
@@ -90,6 +91,7 @@ for job in "${!job_names[@]}"; do
       - targets: ${job_names[$job]}
         labels:
           instance: pendrellvale
-$([[ $job = nginx-logs ]] && metric_relabels)
+$([[ $job = nginx-logs ]] && metric_relabels "remote_addr")
+$([[ $job = beholder ]] && metric_relabels "client")
 EOF
 done
