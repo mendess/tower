@@ -4,8 +4,8 @@ set -euo pipefail
 
 target=$1
 case "$target" in
-    */public*) mode=public ;;
-    */private*) mode=private ;;
+    /etc/nginx/sites-available/public/*) mode=public ;;
+    /etc/nginx/sites-available/private/*) mode=private ;;
     *)
         echo "invalid mode"
         exit 1
@@ -52,8 +52,8 @@ ssl-redirect() {
     cat <<EOF
 server {
     server_name $hostname;
-    include /etc/nginx/shared-conf/http-redirect.conf;
     $private
+    include /etc/nginx/shared-conf/http-redirect.conf;
 }
 EOF
 }
@@ -64,7 +64,9 @@ pendrellvale_home_redirect() {
 server {
     server_name $redirect;
     listen 80;
-    return 308 https://$hostname\$request_uri;
+    location / {
+        return 308 https://\$server_name\$request_uri;
+    }
 }
 EOF
 }
