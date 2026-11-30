@@ -7,6 +7,12 @@ AuthorizedKeysFile	.ssh/authorized_keys
 
 PasswordAuthentication no
 
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+PubkeyAcceptedAlgorithms -*rsa*
+HostKeyAlgorithms -*rsa*
+HostbasedAcceptedAlgorithms -*rsa*
+
 # Bind to 0.0.0.0 when port forwarding
 GatewayPorts yes
 

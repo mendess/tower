@@ -16,6 +16,7 @@ SSHD_CONFIG = $(shell find ./etc/ssh | sed 's|\.||')
 
 .ONESHELL: ssh
 ssh: /etc/ssh/sshd_config.bak $(SSHD_CONFIG)
+	sudo sshd -t
 	@for f in $(call stamp_file,$(SSHD_CONFIG)); do [ -e $$f ] && reload+=($$f); done; [ "$${reload[*]}" ] || exit 0
 	rm -v $${reload[@]}
 	@echo "reloading sshd"
