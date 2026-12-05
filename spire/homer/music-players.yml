@@ -40,6 +40,7 @@ services:
 
       - name: "aonsoku"
         logo: "https://raw.githubusercontent.com/victoralvesf/aonsoku/refs/heads/main/resources/icons/icon.ico"
+        subtitle: "probably second best"
         url: "https://aonsoku.vercel.app"
         target: "_blank"
 
