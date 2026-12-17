@@ -1,0 +1,43 @@
+{
+  "General": {
+    "PhotoDateFormat": "dd/MM/yyyy",
+    "UnitSystem": "metric",
+    "Language": "pt",
+    "ClockFormat": "HH:mm",
+    "ClockDateFormat": "eee, d 'de' MMM",
+    "PrimaryColor": "#ffffff",
+    "SecondaryColor": "#000000",
+    "Style": "blur",
+    "BaseFontSize": "24px",
+    "ImageZoom": false,
+    "Interval": 15,
+    "PlayAudio": false,
+    "ShowClock": false
+  },
+  "Accounts": [
+    {
+      "ImmichServerUrl": "http://immich_server:2283",
+      "ApiKey": "O1zfpotwfNZjlPJ5cuLcdhSOlWTpvwgpILucZfEo",
+      "ShowVideos": true,
+      "ExcludedAlbums": [
+        "b0cc37bd-260e-4a98-a375-3064e0e5a263"
+      ],
+      "Albums": [
+        "2c92d546-7a68-45e0-b3e4-d04db39753f5",
+        "a95a9b74-9255-4e4f-8e50-ff25086ea217",
+        "12edb30b-6351-4fa0-9a76-280ad68a6ee2",
+        "253cbbcc-17d3-4c6c-b1a1-625d7e6e4adf",
+        "b362b237-904f-4318-b123-9f0654ea725b",
+        "0791b5a5-4870-4665-9aa4-5fdc8d43a311",
+        "e15ff8cc-f828-485a-9b21-fe4ca9403f16",
+        "2141fe53-df06-42af-866c-e00aaebf141d",
+        "863ca51d-0ab4-42ec-a9fb-a9f983774ae9",
+        "b0cc37bd-260e-4a98-a375-3064e0e5a263",
+        "953de7db-f481-40ab-86a8-f66329744b01",
+        "d7888980-4d59-4c08-a14a-b108d61b67c4",
+        "4dff9ee4-8bf2-4fe5-a122-3eed86cfee6f",
+        "9a534c38-fb13-4555-96d4-724a4c2c7f1e"
+      ]
+    }
+  ]
+}

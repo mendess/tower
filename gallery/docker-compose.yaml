@@ -165,6 +165,22 @@ services:
       - ${DB_DIR}/gallery/audiobookshelf/data/books:/books
     restart: unless-stopped
 
+  immichframe:
+    image: ghcr.io/immichframe/immichframe:latest
+    container_name: immichframe
+    user: ${PUID}:${PGID}
+    ports:
+      - 2696:8080
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ}
+      IMMICHFRAME_CONFIG_SOURCE: file
+    volumes:
+      - ${CONFIG_DIR}/gallery/immichframe/config:/app/Config:ro
+    networks:
+      - default
+      - gallery_internal_network
+
 volumes:
   immich-machine-learning-dot-config:
   immich-machine-learning-dot-cache:

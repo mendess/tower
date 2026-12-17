@@ -66,6 +66,9 @@ discovery = { port = 7359 }
 metrics-1 = { port = 8081 }
 metrics-2 = { port = 8082 }
 
+[gallery.frame]
+web-ui = { port = 2696, reachable = "private-proxy" }
+
 [gallery.immich.web-ui]
 port = 2283
 
